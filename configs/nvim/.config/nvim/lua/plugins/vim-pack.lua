@@ -1,0 +1,32 @@
+-- install(if not) plugins
+vim.pack.add({
+  { src = 'https://github.com/nvim-mini/mini.nvim', version = 'stable' },
+  'https://github.com/vague-theme/vague.nvim',
+  'https://github.com/stevearc/oil.nvim',
+  'https://github.com/nvim-treesitter/nvim-treesitter',
+  'https://github.com/nvim-telescope/telescope.nvim',
+  'https://github.com/folke/trouble.nvim',
+})
+
+-- activating plugins
+require("mini.pairs").setup()
+require("mini.statusline").setup()
+require("mini.icons").setup()
+require("trouble").setup()
+require("oil").setup({
+    columns = {
+        "icon",
+    },
+    view_options = {
+        show_hidden = false,
+    }
+})
+require('vague').setup({
+  transparent = true,
+  bold = true, -- Disable bold globally
+  italic = true, -- Disable italic globally
+  on_highlights = function(hl, colors) end,
+})
+
+-- applying colorscheme
+vim.cmd.colorscheme('vague')

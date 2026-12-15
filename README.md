@@ -1,4 +1,5 @@
-## My config for Linux
+## My configs for Linux
 
-### Ingredients
-1. Any GNU+Linux Distro.
+### Prerequisites 
+1. Any GNU+Linux Distro
+2. GNU Stow for symlinking (optional)
