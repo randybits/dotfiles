@@ -11,8 +11,22 @@ if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
 fi
 export PATH
 
+export EDITOR=nvim
+export VISUAL=nvim
+
 alias vim="nvim"
 alias docker="podman"
+
+launch_tsesh() {
+    ~/.local/scripts/tsesh
+}
+
+launch_gtr() {
+    ~/.local/scripts/gtr
+}
+
+bind -x '"\C-f": launch_tsesh'
+bind -x '"\C-g": launch_gtr'
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
