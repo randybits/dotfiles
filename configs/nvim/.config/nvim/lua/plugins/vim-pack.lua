@@ -25,7 +25,7 @@ require('vague').setup({
   transparent = true,
   bold = true, -- Disable bold globally
   italic = true, -- Disable italic globally
-  on_highlights = function(hl, colors) end,
+  on_highlights = function(_hl, _colors) end,
 })
 
 -- applying colorscheme

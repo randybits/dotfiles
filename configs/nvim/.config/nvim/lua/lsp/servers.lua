@@ -1,3 +1,4 @@
+-- define LSP servers
 local servers = {
     emmylua_ls = {
         cmd = { "emmylua_ls" },
@@ -11,6 +12,7 @@ local servers = {
     },
 }
 
+-- enable LSP servers
 for name, config in pairs(servers) do
     vim.lsp.config[name] = config
     vim.lsp.enable(name)
