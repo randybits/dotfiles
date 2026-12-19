@@ -27,6 +27,12 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH";;
 esac
 
+# npm custom path for global installs
+case ":$PATH:" in
+  *":$HOME/.npm-global/bin:"*) ;;
+  *) export PATH="$HOME/.npm-global/bin:$PATH";;
+esac
+
 # Android SDK
 export ANDROID_HOME="$HOME/Android/Sdk"
 case ":$PATH:" in
