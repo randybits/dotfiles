@@ -27,3 +27,34 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end, vim.tbl_extend("force", opts, { desc = "Format Buffer" }))
   end,
 })
+
+-- suggestions keybinds (using blink)
+local blink = require("blink.cmp")
+
+vim.keymap.set("i", "<A-i>", function()
+    blink.show()
+end)
+
+vim.keymap.set("i", "<C-p>", function()
+    if blink.is_visible() then
+        blink.select_prev()
+    else
+        return "<C-p>"
+    end
+end, { expr = true })
+
+vim.keymap.set("i", "<C-n>", function()
+    if blink.is_visible() then
+        blink.select_next()
+    else
+        return "<C-n>"
+    end
+end, { expr = true })
+
+vim.keymap.set("i", "<CR>", function()
+    if blink.is_visible() then
+        blink.accept()
+    else
+        return "<CR>"
+    end
+end, { expr = true })

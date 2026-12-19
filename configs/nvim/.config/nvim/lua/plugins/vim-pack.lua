@@ -6,6 +6,7 @@ vim.pack.add({
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/folke/trouble.nvim',
+  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range("^1")},
 })
 
 -- activating plugins
@@ -20,6 +21,20 @@ require("oil").setup({
     view_options = {
         show_hidden = false,
     }
+})
+require("blink.cmp").setup({
+    keymap = { preset = "none" },
+    appearance = {
+        nerd_font_variant = "mono",
+    },
+    completion = {
+        menu = { auto_show = false, },
+        documentation = { auto_show = false },
+    },
+    sources = {
+        default = { "lsp", "path", "snippets", "buffer" },
+    },
+    fuzzy = { implementation = "prefer_rust_with_warning" },
 })
 require('vague').setup({
   transparent = true,
