@@ -5,4 +5,4 @@
 2. GNU Stow for symlinking (optional)
 
 ### LICENSE
-Licensed under WTFPL. See [LINCESE](LICENSE).
+Licensed under [WTFPL](LICENSE).
